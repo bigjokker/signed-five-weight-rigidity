@@ -1,5 +1,7 @@
 # A five-axis test for ordinary theta rigidity
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25652990.svg)](https://doi.org/10.5281/zenodo.25652990)
+
 **bigjokker · Version 1.0.0 · 26 December 2026**
 
 [Paper](paper.pdf) · [TeX](paper.tex) · [Reproduction guide](VERIFY.md) · [Basis data](maps.txt) · [Changes](CHANGES.md) · [Sources](SOURCES.md) · [Citation](CITATION.cff) · [Licenses](LICENSE.md)
