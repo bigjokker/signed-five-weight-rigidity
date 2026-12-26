@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Cite version 1.0.0 when using these results or programs."
+title: "A five-axis test for ordinary theta rigidity"
+type: software
+authors:
+  - name: "bigjokker"
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "A test for isometry among integral lattices (integral pairings) with the theta series of a signed five-weight lattice. Four suitable perpendicular vectors, primitive at two, suffice. Integrality of the pairings cannot be dropped: for every choice of weights two lattices with integer norms and half-integral pairings have the same series and the same five vectors. Two conditions on the weights cover separated axes and pairs for which one axis can be replaced in a recovered plane; the second is checked pair by pair, with a final repair for pairs at distance 255. The least local cutoff is determined for every allowed parameter, and its dependence on the rank of the rival. A finite verification subdivides all positive weights with the specified residues. Prepared with AI assistance; internal AI-assisted review only."
+keywords:
+  - "integral lattices"
+  - "theta series"
+  - "orthogonal frames"
+  - "lattices"
+  - "quadratic forms"
+preferred-citation:
+  type: unpublished
+  title: "A five-axis test for ordinary theta rigidity"
+  authors:
+    - name: "bigjokker"
+  year: 2026
+  version: "1.0.0"

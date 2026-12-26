@@ -1,0 +1,1480 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.03in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,62,89}
+\definecolor{accent}{RGB}{10,94,96}
+\usepackage[colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent]{hyperref}
+\hypersetup{pdftitle={A five-axis test for ordinary theta rigidity},
+ pdfauthor={bigjokker},pdfsubject={Positive definite lattices and isospectral flat tori}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\R}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\ww}{\mathcal W}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\B}{\langle\,\cdot,\cdot\,\rangle}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\U}{U_m}
+\newcommand{\Th}{\Theta}
+\newcommand{\ord}{\operatorname{ord}}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{definition}
+\newtheorem{ex}[thm]{Example}
+\makeatletter
+\def\ps@paper{\let\@oddfoot\@empty\let\@evenfoot\@empty
+\def\@oddhead{\hbox to\textwidth{\small\sffamily\color{ink}bigjokker\hspace{1.4em}%
+ A five-axis test for theta rigidity\hfill Version 1.0.0\quad\thepage}}\let\@evenhead\@oddhead}
+\makeatother
+\pagestyle{paper}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}A five-axis test for ordinary theta rigidity\par}
+\vspace{8pt}
+{\large bigjokker\par}
+\vspace{3pt}
+{\small Version 1.0.0 \quad 26 December 2026}
+\end{center}
+
+\begin{abstract}
+We study a family of rank-five lattices given by five odd weights
+and one signed congruence. A lattice with the same vector counts and
+integral pairings is isometric to the model if it contains four
+specified perpendicular vectors, primitive at two and satisfying
+a divisibility test. Integrality of the pairings cannot be dropped:
+for every choice of weights there are two lattices with integer norms
+and half-integral pairings that have the same counts and the same
+five vectors. Among integral lattices we give two ways to force the
+condition from the counts alone, using separation and recovery of
+binary sections, checked pair by pair. We determine the least
+local cutoff for retaining one specified vector. An exact finite
+calculation verifies the step from a full orthogonal frame to an isometry. The check allows
+arbitrary positive weights in each residue class, including all ties
+among lengths.
+\end{abstract}
+
+\section{What the test needs}
+A lattice here is positive definite. Write $Q(x)=B(x,x)$ for its squared
+norm, and $\Th_X=\sum_{x\in X}q^{Q(x)}$ for its ordinary theta series.
+We count both signs. Integral means $B(X,X)\subseteq\Z$.
+
+Let $m=(m_0,\ldots,m_4)$ consist of positive odd integers. Two of the
+first four are $1$ and two are $3$ modulo $4$. Their sum is $4$ modulo
+$8$. Call these slots horizontal and the last vertical. Set
+\[
+ r=(16,16,16,16,4),\quad w_i=16m_i/r_i,\quad
+ \epsilon=\left(\sum_i w_i/8\right)\bmod 2.
+\]
+For $i<4$ set $\sigma_i=1$ if $m_i\equiv m_0\bmod 4$ and $-1$ otherwise.
+The model $\U$ has $16Q(W)=\sum_i w_i W_i^2$ on the following subgroup
+of $\Z^5$.
+\begin{equation}\label{eq:model}
+ \begin{aligned}
+ W_i&\equiv W_0\pmod4\quad(i<4),\qquad W_4\equiv W_0\pmod2,\\
+ \sum_{i<4}\sigma_iW_i&\equiv4\big((1+\epsilon)W_0-W_4\big)\pmod{16}.
+ \end{aligned}
+\end{equation}
+A divided axis of slot $i$ in $X$ is a vector $x_i$ with
+$Q(x_i)=r_i m_i$ and $B(x_i,X)\subseteq m_i\Z$.
+It is primitive at two if $x_i\notin2X$.
+
+\begin{thm}\label{th:main}
+Suppose $X$ is integral and $\Th_X=\Th_{\U}$.
+If $X$ has pairwise perpendicular divided axes in all five slots, or
+in four slots with each of the four primitive at two, then $X$ is
+isometric to $\U$.
+\end{thm}
+Isometries are additive bijections preserving $Q$. The conclusion
+does not prescribe their action on the axes. Sections~\ref{sec:four} and~\ref{sec:schedule}
+give tests involving only $m$. The finite part of the proof,
+Sections~\ref{sec:models}--\ref{sec:check}, uses the accompanying reader.
+
+\paragraph{The pairings must be integral.}
+For an arbitrary lattice $X$ with $\Th_X=\Th_{\U}$ the series gives
+rank five, the determinant $\prod_i m_i$ and integer norms, hence
+$2B(X,X)\subseteq\Z$, but not $B(X,X)\subseteq\Z$. The difference
+is essential. For every admissible $m$ the two other sign patterns
+in \eqref{eq:model} define lattices with integer norms and a pairing
+in $\tfrac12+\Z$. They have the theta series of $\U$ and the same five
+pairwise perpendicular divided axes, primitive at two, but they are
+not isometric to $\U$ (Proposition~\ref{prop:half} on
+page~\pageref{sec:half}). Theorem~\ref{th:main} and every test below
+concern integral rivals only.
+
+\newpage
+\section{The index and the parity at two}
+Write $W_i=x+4a_i$ for $i<4$, with $a_0=0$, and
+$W_4=x+2b$. As $\sum_{i<4}\sigma_i=0$, the last condition becomes
+\[
+ \sum_{i<4}\sigma_i a_i\equiv \epsilon x-2b\pmod4 .
+\]
+One of $a_1,a_2,a_3$ is thus fixed modulo $4$ by the others. The index
+of $\U$ in $\Z^5$ is $4^3\cdot 2\cdot4=512$. For two vectors of these
+forms, $16B(W,W')$ is congruent modulo $16$ to
+\[
+ 8\epsilon xx'+4m_0(2\epsilon xx'-2xb'-2x'b)
+                  +8m_4(xb'+x'b).
+\]
+This vanishes since $m_0,m_4$ are odd. In particular $\U$ is integral.
+Its Gram determinant is
+\[
+ 512^2\prod_i (m_i/r_i)=\prod_i m_i .
+\]
+The leading term of the theta sum at $q=\exp(-\pi t)$ as
+$t\downarrow0$ is $t^{-n/2}(\det X)^{-1/2}$ for rank $n$. Hence $X$
+has rank five and this same odd determinant.
+
+The smallest positive multiple of the $i$th coordinate vector $e_i$
+belonging to $\U$ is $r_i e_i$, by direct substitution in
+\eqref{eq:model}. These five vectors are divided axes, primitive at two.
+Two changes of convention will be useful.
+
+\paragraph{Permuting the horizontal slots.}
+If the new initial weight belongs to the other residue class modulo
+$4$, the signs all reverse. After the permutation keep $W_4$ if
+$\epsilon=0$ and negate it if $\epsilon=1$. Indeed the sum of the old
+and new right sides, divided by $4$, is then respectively
+$2(W_0-W_4)$ or $4W_0$ modulo $4$. Both vanish. When signs do not reverse
+we just permute the coordinates.
+
+\paragraph{Rescaling.}
+For an odd common divisor $a$ of all five weights, dividing by $a$
+leaves the signs, $\epsilon$ and the subgroup unchanged. It rescales
+the squared norm by $1/a$. If $\Th_X=\Th_{\U}$, every norm of $X$ is
+divisible by $a$. The polarization identity and oddness of $a$ give
+the same divisibility of all inner products. Divided axes remain
+divided in the new units.
+
+\paragraph{Why integrality matters.}
+When all five axes are given, write $W_i=B(x,x_i)/m_i$. Then
+$x=\sum_i(W_i/r_i)x_i$, the $W_i$ are integers and the resulting
+coordinate lattice $H$ contains the five periods $r_i e_i$.
+The determinant calculation above gives $[\Z^5:H]=512$.
+To list the possibilities we shall impose all the congruences
+$\sum_i w_i W_iW_i'\equiv0\bmod 16$, including those between different
+basis rows. A check of the squared norms alone would lose a factor
+of two on the off-diagonal entries.
+
+\newpage
+\section{What the series tells us at odd primes}\label{sec:partial}
+We use two consequences of Poisson summation. For an odd prime $p$,
+write $X_p=X\otimes\Z_p$ and $X_p^\#=\{v:B(v,X_p)\subseteq\Z_p\}$.
+The partial dual $X[P]$ replaces $X_p$ by $X_p^\#$ at primes in a
+finite set $P$ of odd primes, leaving the other local modules unchanged.
+For background on partial duals see~\cite{partial}. Here both deductions
+are from the ordinary series.
+
+\begin{lemma}\label{lem:odd}
+Two integral lattices with the same theta series have the same
+elementary divisor valuations at each odd $p$. Their partial duals
+at any common $P$ also have the same theta series.
+\end{lemma}
+\begin{proof}
+Let $\mathrm e(t)=\exp(2\pi i t)$. The series determines
+\[
+ g_s=p^{-sn}\sum_{x\in X/p^sX}\mathrm e(Q(x)/p^s)
+\]
+by weighting the phase with $\exp(-\pi t Q)$, dividing by
+$\Th_X(e^{-\pi t})=\sum_{x\in X}\exp(-\pi tQ(x))$ and taking $t\downarrow0$. All
+classes have the same leading term. In the square modulus of this
+average put $u=x-y$, $v=x+y$. These variables are independent since
+$p$ is odd. Averaging $\mathrm e(B(u,v)/p^s)$ over $v$ leaves precisely
+the radical in $u$. With $a_i$ the elementary valuations this gives
+\[
+ -\log_p|g_s|^2=\sum_i\max(0,s-a_i).
+\]
+First differences recover the multiset.
+
+For the second part take the finite group
+$D=(\tfrac12 X^\#)/X$ for the even form $2B$. On $D$ let
+$q_D(x)=Q(x)\bmod1$ and $b_D(x,y)=2B(x,y)\bmod1$. The coset series
+at $\mathrm e(z)$, $\Im z>0$, transform under $z\mapsto-1/z$, by
+Poisson summation, by the common factor $(-iz)^{n/2}$ and the matrix
+$|D|^{-1/2}\mathrm e(-b_D(x,y))$. The sign in the Fourier transform
+can be reversed since opposite coset series are equal. Translation
+by $N$ multiplies entry $x$ by $\mathrm e(N q_D(x))$.
+
+Choose $N$ congruent to $1$ on the levels of the primary factors
+selected by $P$ and to $0$ on the others, for both lattices. Here
+level means a common denominator of $q_D$ on that factor. Starting
+with the zero row, multiply by Fourier, translation, Fourier,
+translation. Off $P$ we get the zero-coset row. On a selected factor
+$A$ the coefficient of $y$ is
+\[
+ \frac{\mathrm e(q_D(y))}{|A|}\sum_{x\in A}
+       \mathrm e(q_D(x)-b_D(x,y)).
+\]
+Completing the square makes it independent of $y$, and invertibility
+makes it nonzero. Thus the same substitutions in the original series
+give scalar multiples of the two partial-dual series. Both series have
+constant coefficient one, so the scalars agree.
+\end{proof}
+
+\newpage
+\section{Reversing the valuations}\label{sec:reverse}
+Write $L=\operatorname{lcm}_i m_i$. Take $f\mid L$ with
+$\gcd(f,L/f)=1$ and let $P$ be its prime divisors. Put
+\begin{equation}\label{eq:reverse}
+ g_i=\gcd(f,m_i),\qquad m_i'=f m_i/g_i^2,\qquad
+ X'=(X[P],fB).
+\end{equation}
+At each selected prime this replaces the valuation $a_i$ of a model
+weight by $\ord_p(f)-a_i$. We claim that
+\[
+ X'\text{ is integral},\qquad \Th_{X'}=\Th_{U_{m'}},\qquad
+ X'\simeq U_{m'}\ \Longrightarrow\ X\simeq U_m.
+\]
+
+At every odd prime $\U$ has the full coordinate module and the $r_i$
+are units. Thus the largest elementary valuation of $X_p$ for $p\in P$
+is $\ord_p(f)$ by Lemma~\ref{lem:odd}. This proves integrality of $X'$.
+The operation $X\mapsto(X[P],fB)$ is defined on lattices. Repeating it
+with the same $P$ and scale gives $f^{-1}X$ with pairing $f^2B$, which
+is isometric to $X$. It respects isometry, so it suffices to identify
+the transformed model. The second step need not be an instance of
+\eqref{eq:reverse} for $m'$: for $m=(3,15,9,9,3)$ and $f=9$ we get
+$m'=(3,15,1,1,3)$, and $9$ does not divide $\operatorname{lcm}_i m_i'$.
+We therefore always transport the lattice itself. When several
+reversals are used, each starts from the original $X$, and vectors
+found after one reversal are carried back to $X$ before the next.
+
+Choose $u_i=\pm g_i\equiv1\bmod4$ and write $u_i=1+4c_i$.
+Multiply the coordinates by $u_i$, allowing one more sign on the
+vertical. At odd primes this sends the module of the partial dual
+onto the full module. The squared norm with weights $m'$ is the old
+one multiplied by $f$. All horizontal residues change by the same
+unit modulo $8$, so the weight hypotheses and signs persist.
+
+It remains to check \eqref{eq:model} at two. As
+$u_i^{-2}\equiv1+8c_i\bmod16$, we have
+\[
+ \epsilon'\equiv\epsilon+\sum_{i<4}c_i\pmod2.
+\]
+The left side of \eqref{eq:model} gains
+$4W_0\sum_{i<4}\sigma_i c_i$ modulo $16$.
+Keep the vertical sign if
+$\epsilon+\sum_{i<4}\sigma_i c_i-\epsilon'\equiv0\bmod4$
+and reverse it otherwise. In the latter case the discrepancy is
+$8W_0$ modulo $16$, exactly corrected by $8W_4$. Inclusion gives
+equality by the index. This proves the claims.
+
+Divided axes pass from $X$ to $X'$ by $x_i\mapsto x_i/g_i$.
+Indeed at a selected prime this vector pairs integrally with $X_p$,
+so belongs to $X_p^\#$. Its new pairings on $X_p^\#$ are divisible
+by $f/g_i$, which has the valuation of $m_i'$ there. At the other
+primes the required assertions follow by unit scaling. Norms,
+perpendicularity and primitivity at two transform as required.
+In the reverse direction a divided axis $y$ of slot $i$ in $X'$ gives
+$g_i y$ in $X$, by the same local argument and the final multiplication
+by $f$.
+
+When $f=L$, $\epsilon$ toggles. In fact $m_i'=L/m_i$. The horizontal
+product is $5$ modulo $8$, since an odd number of the residues
+$1,1,3,3$ have been raised by $4$ modulo $8$. Thus an odd number of
+the four horizontal squares are $9$ modulo $16$, as required by the
+formula for $\epsilon'$.
+
+\newpage
+\section{Finding and completing four axes}\label{sec:four}
+First divide the weights by their greatest common divisor. It is odd,
+and by the rescaling paragraph of Section~2 this changes nothing.
+Call $i$ extreme if $\gcd(m_i,L/m_i)=1$. At every prime its valuation
+is then zero or maximal. Define
+\[
+ D_{ij}=m_i m_j/\gcd(m_i,m_j)^2.
+\]
+\begin{cor}\label{cor:extreme}
+If four slots are extreme and all six pairs among them satisfy
+$D_{ij}>r_i r_j$, every integral $X$ with $\Th_X=\Th_{\U}$ is isometric
+to $\U$.
+\end{cor}
+\begin{proof}
+For each such slot take $f=m_i$ in \eqref{eq:reverse}. The new weight
+in the slot is one. In the transformed model, the count at $r_i$
+minus the count at $r_i/4$ is positive because $r_i e_i$ is primitive
+at two. The same holds in $X'$, so choose a primitive-at-two vector
+of norm $r_i$ there. Integrality makes it a divided axis. Transport
+it back. These four choices in $X$ are automatically perpendicular.
+For two of them the pairing is a multiple of $\operatorname{lcm}(m_i,m_j)$,
+whose square is $m_i m_j D_{ij}>Q(x_i)Q(x_j)$. Apply
+Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{Completion in Theorem~\ref{th:main}.}
+Suppose we have four perpendicular divided axes, primitive at two.
+Let $A$ be the saturation of their span in $X$ and let $\Z y$ be the
+orthogonal complement in $X$. Write $k$ for the missing slot and
+$J=\sum_{i\ne k}\Z x_i$.
+At odd primes orthogonal projection splits $X_p$ over the four axes
+and the last line, since $B(x_i,X)/Q(x_i)\subseteq r_i^{-1}\Z$.
+Consequently
+\[
+ Q(y)=m_k\frac{[X:J\perp\Z y]^2}{\prod_{i\ne k}r_i}=4^s m_k,
+ \qquad B(y,X)\subseteq m_k\Z
+\]
+for an integer $s\ge0$. At two, $X_2$ is unimodular. Restricting
+functionals from $X_2$ to its primitive summands as modules gives
+\[
+ A_2^\#/A_2\simeq X_2/(A_2\perp\Z_2 y)
+        \simeq(\Z_2 y)^\#/\Z_2 y .
+\]
+Indeed each restriction is onto by primitivity and its kernel inside
+$X_2$ is the perpendicular module. The left group is a subquotient of
+$J_2^\#/J_2$, killed by $16$. The right one is cyclic of order $4^s$.
+Hence $s\le2$.
+
+We may take $(\sqrt{r_k}/2^s)y$ for the fifth axis unless
+$k=4$ and $s=2$. In that case the five primitive vectors $v_i$
+(including $y$) all have norms $16m_i$. For $x\in X$ put
+$a_i=B(x,v_i)/m_i$. Their reductions modulo $2$ form a self-orthogonal
+binary code since $16B(x,x')=\sum_i m_i a_i a_i'$.
+Its dimension is at most two, so the union of its supports has even
+size (each basis support and their intersection have even size).
+Yet every slot occurs by unimodularity at two and primitivity.
+This contradiction leaves the five-axis case. Primitivity at two of
+the four given axes is used only here, when the missing slot is the
+vertical one. Unimodularity at two uses integrality of the pairings.
+
+\newpage
+\section{A finite list of coordinate lattices}\label{sec:models}
+Take $X$ with five perpendicular divided axes. We no longer require
+primitivity. If $\epsilon=1$, perform the full reversal of
+Section~\ref{sec:reverse}. Assume henceforth $\epsilon=0$.
+Order the horizontals so that $m_0\equiv m_2\bmod4$ and
+$m_0+m_1\equiv0\bmod8$. This is possible because one of the two
+residue classes modulo $4$ splits modulo $8$ and the other does not.
+The signs are $(+,-,+,-)$. A row basis for \eqref{eq:model} is
+\[
+ U=\begin{pmatrix}
+ 1&1&1&1&1\\0&4&4&0&0\\0&0&4&4&0\\
+ 0&0&8&0&-2\\0&0&0&0&4
+ \end{pmatrix}.
+\]
+Indeed the rows satisfy the congruences and $|\det U|=512$.
+
+\paragraph{Residues.}
+Normalize the weight residue $w\bmod16$ by multiplying by
+$w_0^{-1}$ modulo $16$. Only the congruences are normalized. The
+real weights in the norm are unchanged. The possibilities are
+\[
+ \begin{gathered}
+ \lambda=(1,a,b,c,h),\qquad h\in\{4,12\},\qquad 1+a+b+c+h\equiv0\bmod16,\\
+ a\equiv7\bmod8,\qquad b\equiv1\bmod4,\qquad c\equiv3\bmod4 .
+ \end{gathered}
+\]
+There are sixteen labels. Interchanging $0,1$ and $2,3$ simultaneously
+gives $a^{-1}(a,1,c,b,h)$, with third entry congruent to $b+4$ modulo
+$8$ since $b+c\equiv4\bmod8$. Thus we may take the eight labels
+with $b\equiv1\bmod8$.
+
+\paragraph{Rows from the bottom up.}
+Let $P=\bigoplus_i r_i\Z e_i$. For each label list all possible
+$P\subseteq H\subseteq\Z^5$ in upper triangular row Hermite form.
+The diagonal entries are $2^{d_i}$ with $\sum_i d_i=9$ and
+$0\le d_i\le\log_2 r_i$. Once rows below $i$ are chosen, try the
+full interval $[0,2^{d_j})$ of integers at each position $j>i$ in row
+$i$. Test membership of $r_i e_i$ in the rows so far, and pair the new
+row with itself and all lower rows using $\diag(\lambda)$ modulo $16$.
+None of these tests depends on earlier rows.
+
+Each label gives 723 lattices. Coordinate signs preserve the diagonal
+metric. Reducing the signed columns back to row Hermite form and
+taking the first basis in lexicographic order gives 103 representatives
+per label. A global sign acts trivially. The 824 records involve only
+225 different $H$, of which 17 serve eight labels, 136 serve four
+and 72 serve two. Section~\ref{sec:check} explains how to reproduce
+these counts.
+
+\newpage
+\section{An isometry that exists on a wall}
+The finite list does not turn the problem into comparing 225 pairs
+of fixed Gram matrices. For each $H$ we have to vary the weights.
+For example, consider
+\[
+ H=\begin{pmatrix}
+ 1&1&1&1&1\\0&4&3&7&3\\0&0&4&4&0\\
+ 0&0&0&8&2\\0&0&0&0&4
+ \end{pmatrix},\qquad
+ V=\begin{pmatrix}
+ -1&-1&-1&-1&-1\\-7&-3&-4&0&0\\0&0&-4&-4&0\\
+ 0&0&-8&0&2\\0&0&0&0&-4
+ \end{pmatrix}.
+\]
+Every row of $V$ is in $H$ and $|\det V|=|\det H|=512$.
+Under $U\to V$ all but the second row simply change sign.
+The only nonzero entries of
+$V\diag(w)V^t-U\diag(w)U^t$ that can occur are
+\[
+ (1,2),(2,1):\quad 7w_0-w_1,\qquad
+ (2,2):\quad 7(7w_0-w_1)
+\]
+with rows numbered from one. Thus $w_1=7w_0$ suffices for isometry.
+The weights $m=(1,7,9,11,1)$ lie on this wall. Replacing $7$ by $23$
+leaves the residue label unchanged, but the new theta series differ.
+Their first unequal coefficient is at $Q=5$, with six vectors in the
+model and two in $H$. This can be checked by enumerating
+$|W_i|\le\sqrt{80/w_i}$ for that coefficient and all smaller ones.
+
+\paragraph{What a basis certificate proves.}
+The file \texttt{maps.txt} supplies 414 proposed image bases, each
+attached to one $H$. The reader checks membership of all rows and
+absolute determinant $512$. It forms the fifteen integer linear
+equations in $w$ given by equality of the two Gram matrices. On a cone
+whose generating rays all satisfy these equations, the proposed basis
+settles the question for every weight on the cone.
+
+One need not know how a proposed basis was found, or whether more
+such bases exist. If none works on the whole cone, the reader tries
+to force the parameters into a union of smaller cones. It starts from
+the nonnegative orthant. Throughout, only weights with all five entries
+strictly positive are relevant, including those on any internal wall.
+
+\paragraph{A residue test.}
+The reader also forms integer rows annihilating all rays of the cone
+by successive elimination. A compatible label must satisfy every
+such equation modulo $16$, even after the common unit normalization.
+If none does, the cone is empty for this $H$. This test is used only
+for rejection. An incomplete set of integral equations would merely
+retain extra work.
+
+\newpage
+\section{Replacing congruence classes by products}
+We now describe the step that finds necessary equations in the
+weights. Use $16Q$ as the exponent. Consider
+$\Th_{\U}-\Th_H$ in these units. As $[\Z^5:P]=2^{18}$, each lattice
+contains 512 classes modulo $P$. For $H$ the row coefficients in
+\[
+ 0\le z_i< r_i/H_{ii}
+\]
+give representatives. Indeed, in the basis of $H$ the rows of $P$
+are upper triangular with those diagonal entries. The model classes
+are listed directly from \eqref{eq:model}.
+
+For one coordinate of period $r$ replace a residue $u$ by
+$a=\min(u,r-u)$ using $0\le u<r$. The possible absolute values are
+the increasing list
+\[
+ \mathcal A(a,r)=\{t\ge0:t\equiv a\text{ or }-a\pmod r\}
+ \quad\text{in integers}.
+\]
+For example,
+\[
+ \begin{array}{c|lllll|l}
+ a&\multicolumn{5}{c|}{\mathcal A(a,16)}&\text{multiplicities}\\ \hline
+ 0&0&16&32&48&\cdots &1,2,2,2,\ldots\\
+ 3&3&13&19&29&\cdots &1,1,1,1,\ldots\\
+ 8&8&24&40&56&\cdots &2,2,2,2,\ldots
+ \end{array}
+\]
+A nonzero residue other than a half-period contributes just one
+sign at each absolute value. At a half-period both signs always
+occur. At zero both signs occur only after the first entry.
+
+\paragraph{Folded coefficient.}
+Multiply the signed count for each residue vector by two for every
+half-period coordinate, then sum over vectors with the same folded
+tuple $a$. Denote the resulting coefficient by $c(a)$. The exact
+difference is
+\begin{equation}\label{eq:product}
+ \sum_a c(a)\prod_i
+     \sum_{t\in\mathcal A(a_i,r_i)}
+       (1+\ones_{a_i=0,\ t>0})\,q^{w_i t^2}.
+\end{equation}
+Discard zero coefficients. We can use this expression before or
+after imposing equations on the weights.
+
+The first exponent from each product is a linear form in $w$.
+Comparing just these finitely many forms is insufficient when their
+contributions cancel. In the next two sections we remove certain
+whole binary sums and then explain how to advance into the five
+lists without truncating them at a guessed height.
+
+\newpage
+\section{A two-coordinate cancellation}
+Suppose that two horizontal weights have fixed ratio $a:b$ on a
+cone, with $a,b$ positive coprime and $ab\in\{3,7,15\}$. Fix the
+three other folded coordinates. Let $c(u,v)$ be the coefficients of
+\eqref{eq:product} in this part, extended by zero. We can test whether
+the entire part vanishes without touching the other three lists.
+
+Let $F(x)$ be the distance of $x\in\Z$ to $16\Z$. On $\Z^2$ set
+\[
+ M(x,y)=c(F(x),F(y))(1+\ones_{F(x)=0})(1+\ones_{F(y)=0}).
+\]
+The sum over the plane with these masses and energy $ax^2+by^2$ is
+four times the two-list sum in common weight units. Each nonzero
+absolute value supplies two signs, while an actual zero needs a
+factor two instead. A nonzero multiple of $16$ needs both its two
+signs and the later multiplicity of \eqref{eq:product}.
+
+If all supported coordinates are divisible by $f\in\{1,2,4\}$,
+use mass $M(fx,fy)$ in divided coordinates. Set $(d,h)=(2,1),(4,3)$
+or $(4,1)$ for $ab=3,7,15$ respectively. The two linear maps
+\[
+ R_t(x,y)=\frac1d(tx+by,ax-ty),\qquad t=\pm h,
+\]
+are involutions preserving $ax^2+by^2$ since $h^2+ab=d^2$.
+Apply the following sufficient test.
+\begin{enumerate}
+\item Every point of nonzero mass with $x$ odd has exactly one
+image under these maps that is integral with first coordinate even.
+\item At every point with $x$ even, its mass plus those of all
+integral preimages with first coordinate odd is zero.
+\end{enumerate}
+Then every nonzero odd source is assigned once, and each target
+balances at precisely its own norm. Both tests are periodic modulo
+$d(16/f)$ in each divided coordinate. This modulus preserves the
+source masses, the divisibility tests and the parities, and a
+translation changes integral image coordinates by multiples of $16/f$.
+A failed test gives no inference.
+
+\paragraph{A three-entry example.}
+Take $a:b=3:1$ and the only nonzero entries
+$c(0,8)=-2,\ c(4,4)=2,\ c(8,0)=-2$. With $f=4$ the mass is $2$
+on odd-odd pairs and $-4$ on even-even pairs with distinct residues
+modulo $4$. Each odd-odd pair has exactly one even-even image.
+Conversely both maps send any such supported even-even pair to
+odd-odd pairs. The contributions cancel at every norm.
+
+\newpage
+\section{Finding the first possible discrepancy}\label{sec:first}
+At a cone with extreme rays $v_1,\ldots,v_k$ a product can be recorded
+by its current absolute values $t$, a set of free positions and a signed
+coefficient. Initially all coordinates are free. A fixed position stays
+at $t_i$. A free one ranges over its list starting at $t_i$. The
+coefficient already includes the multiplicities at the current entries.
+A step away from zero doubles it. Other steps leave it unchanged.
+
+Call the current tuple the head of the product. Its profile is
+\[
+ p(t)=\big(\sum_i v_{ji}t_i^2\big)_{1\le j\le k}.
+\]
+The sum of the rays is strictly positive coordinatewise since the
+cone admits a positive point. Thus advancing any position strictly
+increases the sum of the profile entries. The following procedure
+returns a finite list sufficient to find the first contributions for
+every positive weight on this cone.
+
+\paragraph{Order and ties.}
+Take profiles by increasing sum of their entries, grouping every
+occurrence of the same profile before doing anything to it. This
+includes later arrivals from all earlier groups. No profile can
+arrive after it has been processed. Equal-weight horizontal positions
+can be permuted, moving their free flags with them.
+
+If the signed sum at a profile is nonzero, retain the profile with
+that sum and stop advancing its products. All later terms of those
+products are strictly more expensive for every positive weight. One may also
+discard a profile and its products if a retained profile is strictly
+cheaper everywhere. In fact $p'$ is cheaper than $p$ everywhere
+if $p'\le p$ entrywise and the rays on which they agree cannot cover
+all five coordinates. This tests strictness even on a proper face.
+
+\paragraph{When the signed sum is zero.}
+Combine like products. Call a position common if free in every
+remaining product of the group and starting at the same value in
+every one. The contributions advancing only common positions cancel
+identically, including the head. This uses equality on the whole cone
+and identical changes of multiplicity in the common lists.
+
+For all other terms there is a greatest noncommon position that
+advances. For each product and each free noncommon position $i$,
+advance $i$ once, keeping it free, and fix all larger noncommon
+positions. This partitions the remaining terms exactly. Add all new
+products to the queue, with the doubled coefficient when appropriate.
+
+When the queue empties, for a given positive weight the least cost
+among the retained profiles is attained with exactly their indicated
+contributions. Ties are still possible between different profiles.
+No omitted tail can contribute at this cost. In dimension one the
+first retained profile suffices. The replay requires a nonempty list
+unless a prior test has already settled the cone.
+
+\newpage
+\section{Why the subdivision covers all weights}\label{sec:cuts}
+Suppose a list has distinct profiles represented by squared-coordinate
+vectors $z_j$ with nonzero signed masses $c_j$. For every $j$ with
+$c_j<0$ and every $k$ with $c_k>0$, intersect the cone with
+\begin{equation}\label{eq:children}
+ (z_l-z_j)\cdot w\ge0\quad\text{for all }l,\qquad
+ (z_k-z_j)\cdot w=0 .
+\end{equation}
+If the theta series agree, the mass must vanish at the minimum cost.
+By Section~\ref{sec:first}, some negative and some positive profile
+must attain it. Thus every possible equality is in at least one of
+these children. This argument allows arbitrarily many simultaneous
+ties. It also applies if a binary identity was used first, because
+that identity removed a sum that was zero at every exponent.
+
+Each child has smaller dimension, since different profiles define
+different linear forms on the span. On entry to a child start again
+with the original products. It is safe to visit a cone with the same
+extreme rays just once for a given $H$, since the residue labels, the
+basis tests and the original products are then the same.
+
+\paragraph{Exact intersections.}
+Here is the elementary clipping rule used in the check. Start with
+the five unit rays of the nonnegative orthant. At each ray record
+which defining inequalities have positive slack. Equalities have
+zero slack throughout and can be omitted.
+
+To cut by $l\ge0$, retain rays with $l\ge0$. For rays $x,y$ with
+$l(x)>0>l(y)$ bounding a two-dimensional face, add the primitive
+integer vector on
+\[
+ l(x)y-l(y)x .
+\]
+For an equation $l=0$, use the same new rays but retain only old
+rays with $l=0$. These lists are complete. Indeed a new extreme ray
+lies in the relative interior of an old face, and imposing one
+equation there lowers its dimension by at most one. A face of
+dimension two with opposite signs gives exactly one new ray.
+
+The smallest common face of $x,y$ sets to zero their common tight
+inequalities. Its extreme rays are exactly the old rays with slack
+set contained in the union of the two slack sets. A pointed
+two-dimensional face has exactly two extreme rays, so the presence
+of a third excludes this pair. The new ray has the union of the old
+slack sets and is tight in the new condition. This describes all
+updates without numerical tolerances.
+
+Finally discard a cone if the union of ray supports misses a coordinate.
+Otherwise the sum of its rays itself has all coordinates positive.
+
+\newpage
+\section{A reproducible finite proof}\label{sec:check}
+The reader uses only integer arithmetic. Run these commands in the
+extracted directory with Python 3.11 or later.
+\begin{verbatim}
+python -I -B examples.py
+python -I -B bases.py
+python -I -B frame.py --sample
+python -I -B frame.py
+\end{verbatim}
+The first command checks the changes of coordinates and small examples.
+The second constructs the row lattices and tests every proposed basis.
+The sample visits six row lattices. The fourth command performs the full
+proof. For a per-lattice transcript use \texttt{frame.py --details}.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Disposition of one cone & Six lattices & All 225\\
+\midrule
+No compatible residue & 2,704 & 47,216\\
+Explicit isometry & 177 & 2,213\\
+All first profiles have one sign & 641 & 10,603\\
+Intersect by \eqref{eq:children} & 1,729 & 29,450\\
+\midrule
+Total distinct cones within each lattice, summed & 5,251 & 89,482\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a cone sent to the intersection step there
+may be no child meeting the positivity requirement. The two signs
+might never tie at a minimum. On the full run, 690 cones use at least
+one two-coordinate cancellation. All 414 suggested bases apply
+somewhere. These are overlapping statistics.
+
+\paragraph{Failure conditions.}
+The finite verification includes termination of the list construction
+in Section~\ref{sec:first}. A bound of 15,000 nontrivial expansions
+per cone is a safeguard. Exceeding it aborts the check. The largest
+number actually needed is eleven. The longest retained list has
+35 entries. The code also rejects a missing list, a proposed basis
+failing containment or determinant, an unaccounted cone or a child
+without a dimension drop. There is no conclusion from a partial run.
+
+\paragraph{What is proved for all weights.}
+Sections~\ref{sec:models}--\ref{sec:cuts} prove, for every positive
+weight, that the residue list contains every coordinate lattice of a
+frame, that the expansions of Section~\ref{sec:first} find the first
+contributions and that the children \eqref{eq:children} contain every
+possible equality. A complete run supplies the finite facts: the
+lists themselves, termination of each expansion, the basis
+certificates and the residue rejections. The first unequal
+coefficient of two series can lie far beyond the shortest vectors,
+so no fixed truncation of the series is used. The same folder
+contains \texttt{audit.py} for the file hashes, \texttt{threshold.py}
+and \texttt{sections.py} for Sections~\ref{sec:replace}--\ref{sec:lower},
+\texttt{weights.py} and \texttt{check\_pairs.py} for the tests of
+Sections~\ref{sec:four} and~\ref{sec:schedule}, and \texttt{ranks.py} for
+the appendix.
+
+\paragraph{Conclusion of the proof.}
+The residue list includes every possible coordinate lattice of the
+given frame. Starting at the orthant, each equality survives until
+an explicit isometry is verified. Inverting the allowed changes
+of scale, order and local duality proves the five-axis assertion of
+Theorem~\ref{th:main}. The completion argument of
+Section~\ref{sec:four} gives the other assertion.
+\hfill$\square$
+
+\newpage
+\section{Recovering a plane before choosing an axis}\label{sec:replace}
+The inequality in Corollary~\ref{cor:extreme} can fail even when
+the lengths determine a perpendicular choice. We give a second test.
+Divide out any common factor of all five weights first.
+
+\begin{lemma}\label{lem:plane}
+Let $K$ be a binary lattice containing independent vectors whose
+squared norms sum to at most $T$. If the vector counts of a lattice
+$Y$ agree with those of $K$ through squared norm $T$, then $Y$
+contains an isometric copy of $K$. All its vectors through $T$
+belong to that copy.
+\end{lemma}
+\begin{proof}
+Choose a shortest nonzero vector and then a shortest one independent
+of it, in each lattice. Their squared norms $a\le b$ are determined
+by the counts, by subtracting the multiples of the first vector.
+We have $a+b\le T$. The absolute inner product is at most $a/2$,
+by adding or subtracting the first vector from the second.
+
+In $K$ these vectors form a basis. Otherwise reduce a missing
+vector to coefficients in $[-1/2,1/2]$. It is off the first line by
+primitivity, with squared norm at most $(2a+b)/4<b$.
+Write $g$ for the absolute inner product in $K$. Beyond the first
+line and the chosen second pair, the next squared norm is
+$a+b-2g$. It has one pair if $g>0$, two if $g=0$. These are the
+only remaining pairs through $a+b$. Indeed a second coefficient
+of magnitude at least two costs at least $4b-a$, and shifting the
+second vector by two or more first vectors costs at least $b+2a$.
+In $Y$ at least one sum or difference pair must occur by $a+b$.
+The counts force the same absolute inner product, including when
+$a+b-2g=b$. The resulting copy accounts for all counts through $T$.
+\end{proof}
+
+\paragraph{The copy is saturated.}
+If a vector of $Y$ belongs to the plane of the copy, subtract a nearest
+integer combination in the same two coefficient intervals. The
+remainder has squared norm at most $(2a+b)/4<b$. Hence it is in the
+copy. In particular a vector of the copy is primitive at two in
+$Y$ exactly when it is primitive at two in the copy.
+
+\paragraph{The local question.}
+Fix $(r,\eta)=(16,1)$ or $(4,2)$ and an odd $D$ with $1\le D<16r$.
+Put
+\[
+ K=\{(x,y)\in\Z^2:x\equiv\eta y\pmod4\},\qquad Q=x^2+Dy^2.
+\]
+Its standard basis $u=(4,0)$, $v=(\eta,1)$ has squared norms
+$16,D+\eta^2$ and inner product $4\eta$.
+Let $Y$ be any integral lattice of rank five with two vectors $A,B$
+primitive at two, with
+\begin{equation}\label{eq:saved}
+ Q(A)=16,\qquad Q(B)=rD,\qquad \langle B,Y\rangle\subseteq D\Z .
+\end{equation}
+How far must its counts agree with $K$ to guarantee a primitive-at-two
+vector of norm $16$ perpendicular to this \emph{same} $B$?
+A different choice of $B$ could destroy an angle fixed earlier.
+
+\newpage
+\section{The exact local cutoff}\label{sec:sharp}
+Write
+\[
+ c=\lfloor(D+8)/16\rfloor,\qquad d=|D-16c|,\qquad
+ t=rD+16c^2-2cD=rD-(D^2-d^2)/16 .
+\]
+Here $d\in\{1,3,5,7\}$. All cutoffs include the endpoint.
+\begin{thm}\label{th:sharp}
+Under \eqref{eq:saved} the least nonnegative integer cutoff for the
+local question is the following $T$. Its sufficiency holds in any rank.
+Least refers to rivals of rank five, as in \eqref{eq:saved}; the
+appendix gives the least cutoffs in the other ranks.
+\[
+\begin{array}{ccl}
+ r&D&T\\\hline
+ 16&15&220\\
+ 16&255&0\\
+ 16&\text{all other }D&t\\[2pt]
+ 4&1,3&9,\ 14\text{ respectively}\\
+ 4&5\le D\le39&t-\max(0,d-4)\\
+ 4&41&61\\
+ 4&43\le D\le63&t
+\end{array}
+\]
+Moreover $A$ itself must be perpendicular to $B$ except possibly
+at $D\in\{1,3,7,15,255\}$ for $r=16$ or $D\in\{1,3\}$ for $r=4$.
+In the latter two cases agreement through 16 also forces this angle.
+\end{thm}
+
+\paragraph{Two readings of the table.}
+For $r=16,D=5$ we get $t=T=80$. The lower example on
+page~\pageref{sec:witness} has no suitable perpendicular vector,
+though its counts agree through 79. For $r=4,D=41$ the translate
+bound below is 59. Recovering the plane first needs 61 in our
+argument, and 61 is best possible even if a different method is used:
+in the lower example of page~\pageref{sec:lower} the counts first
+differ at $61=16+45$, where the vectors $\pm A\pm e$ for the two
+extra axes $e$ of norm $45$ give eight vectors and $K$ has none.
+
+\paragraph{The upper end of each range.}
+We may assume $\langle A,B\rangle=mD>0$ by changing sign, so
+$m^2D\le16r$. When $r=16,D=255$ we have $m=1$ and $16A-B$
+itself answers the question. Its pairing with $B$ is zero, its squared
+norm is $4096-16D=16$, and it agrees with $B$ modulo $2Y$.
+
+Now take $239\le D\le253$ for $r=16$, or $43\le D\le63$ for $r=4$.
+Again $m=1$, with strict Cauchy inequality. Thus $B-cA$ has
+squared norm $t$ and is independent of $A$. In $K$ all representations
+at $t$ are axial. For $r=16$, $t<D$ from 241 on, and at 239 we have
+$t=254$, with $t-D=15$ not a square. For $r=4$, $t<4D$ is even
+and the rows $|y|=1$ have odd norms. In both ranges the bounds follow
+also by taking the minimum over all integer $c$ in the expression
+for $t$. The multiples of $A$ already account for all axial
+representations at $t$, including the case of none. This is impossible.
+
+\newpage
+\section{Forcing the saved vector into the plane}\label{sec:force}
+In the remaining cases the lemma recovers $K$ through $T$.
+For $r=16$ use $u,v$ for $3\le D\le237$, since
+$D(240-D)/16\ge17$ there, and use $(1,1),(-2,2)$ at $D=1$.
+For $r=4$ use $(0,2),(2,1)$ at 1, and $(2,1),(-2,1)$ at
+$3,5,7$. At $9\le D\le39$ use $u,v$, since
+$d^2/16\ge\max(0,d-4)$ and $D(48-D)/16\ge20$.
+At 41 the sum for $u,v$ is exactly 61.
+
+\paragraph{The calculation inside the copy.}
+Identify the copy with $K$. If $B\in K$, pairing with $u$ gives
+\[
+ B=(Dk,y),\qquad Dk^2+y^2=r,\qquad Dk\equiv\eta y\pmod4 .
+\]
+For $r=4$ the congruence makes $k$ even and rules out $k=\pm2$.
+Thus $B=(0,\pm2)$ and $u$ works. The only norm-16 vectors primitive
+at two are $\pm u$, by inspection of $|y|\le4/\sqrt D$.
+
+For $r=16$, up to simultaneous sign the possibilities for $(Dk,y)$
+primitive at two are
+\[
+ (0,4)\quad\text{and, only at } D=1,3,7,15,\quad
+ (4,0),\ (6,2),\ (7,3),\ (15,-1)
+\]
+respectively. Indeed $|k|\le4$. A vector $(x,y)$ of $K$ lies in $2K$
+exactly when $y$ is even and $x\equiv\eta y\pmod 8$. Since the copy
+is saturated, this half test decides primitivity at two in $Y$ as
+well. For $B=(Dk,y)$ it excludes $y$ even with $Dk\equiv y\bmod8$,
+and the list above remains. In each case $(-y,k)$ belongs to $K$,
+has norm 16, is primitive at two and is perpendicular to $B$.
+Primitivity of $B$ cannot be dropped: at $D=3$ the vector
+$(6,-2)=2(3,-1)$ satisfies the other conditions of \eqref{eq:saved},
+and no norm-16 vector of $K$ primitive at two is perpendicular to it.
+This is the only pair $(r,D)$ where that happens.
+Away from those four $D$, the only norm-16 vectors are $\pm u$,
+as follows by checking $x^2+Dy^2=16$ for $1\le |y|\le4$.
+
+\paragraph{Where the exceptions arise.}
+In the four exceptional horizontal sections there is a second
+pair of possible partners $B$. For $D=1$ the two partner lines are
+perpendicular. For $D=3,7,15$ each pair needs a perpendicular
+choice, but the other partner line does not supply it. The formula
+$(-y,k)$ is essential in those cases.
+
+For $r=4$, $D=1,3$ we already have $Q(B)\le T$.
+If counts agree through 16 as well, $A$ belongs to the same copy.
+
+\paragraph{Getting $B$ inside.}
+In all other cases being considered, $T\ge16$, so $A\in K$.
+If $T\ge t$, the bound
+\[
+ Q(B-cA)=rD+16c^2-2cmD\le t
+\]
+puts $B$ inside as claimed. We next treat the reductions below $t$.
+
+\newpage
+\section{Shorter translates and sharpness}\label{sec:witness}
+At $r=16,D=15$ the norm-16 pairs are $\pm u,\pm v$.
+If neither is perpendicular, orient both to pair positively with $B$.
+Their sum has norm at most $40$ and pairs to at least $30$.
+Subtracting it from $B$ costs at most $240+40-60=220$.
+
+At $r=4$ and $5\le D\le41$, take $A=u$. For $m\ge2$
+subtract $\max(1,c)u$ from $B$. This saves at least four below $t$,
+using $4D-16\ge4$ if $c=0$. For $m=1$, choose $v$ or $u-v$
+to pair nonpositively with $B$. This is possible since the pairings
+are multiples of $D$ summing to $D$. Call the choice $v'$.
+Use $j=c$ if $D<16c$ and $j=c+1$ otherwise. Then
+\[
+ Q(B+v'-ju)\le4D+D+4+16j^2-16j-2jD=t+4-d .
+\]
+The better of this and the first translate has norm at most $T$.
+This finishes the proof of sufficiency.
+
+\paragraph{First set of lower examples.}
+For $r=16,D\le253$ or $r=4,5\le D\le39$, take the Gram
+\begin{equation}\label{eq:rival}
+ \begin{pmatrix}16&4\eta&D\\4\eta&D+\eta^2&pD\\ D&pD&rD\end{pmatrix}
+ \ \perp\ M I_2,\qquad M>\max(T,16),
+\end{equation}
+where $p=1$ at $(16,15)$ and $p=0$ otherwise. The basis starts
+$A=u,v,B$, so \eqref{eq:saved} holds. The projection of $B$ to the
+plane in $(x,y)$ coordinates is $(D,4p-\eta)/4$. Write
+$h=D(16r-D-(4p-\eta)^2)>0$. The squared norm of its perpendicular
+part is $h/16$. Consequently the form is positive definite. Outside
+the plane and ignoring the last two coordinates the norm, multiplied
+by 16, is
+\[
+ n^2h+(nD+4\eta y+16k)^2+D(4y+n(4p-\eta))^2
+\]
+on $nB+yv+ku$, where we can take $n\ge1$. The minimum will be
+$16T$. It suffices to use $n=1$, since $4h>16T$.
+For $p=0$ this inequality follows from
+$3D(16r-D-\eta^2)>D\eta^2+49$ on the indicated intervals.
+
+\newpage
+\section{Why a smaller cutoff can fail}\label{sec:lower}
+For $n=1$ in \eqref{eq:rival} take the nearest horizontal translate.
+\begin{itemize}
+\item For $\eta=1,p=0$, $y=0$ gives $t$. Other rows add at
+least $8D$ vertically, which covers any saving of at most $d^2$
+in the numerator, since $d^2\le\min(D^2,49)\le8D$.
+\item For $\eta=2$, only rows $y=0,1$ can win. The others
+increase the vertical numerator by at least $32D>49$.
+On the first two rows the minima are $t$ and $t+4-d$.
+\item At $(16,15)$ the row $y=-1$ gives numerator
+$3480+25+15=3520$. The other rows cost at least $3480+135$.
+\end{itemize}
+Thus all counts through $T-1$ agree. The minimum outside the plane
+exceeds 16 except at $(16,1)$. In that case the only outside pair
+at 16 is $\pm B$, by the same formula.
+No norm-16 vector primitive at two in $K$ is perpendicular to $B$.
+Indeed, for $p=0$ it would have to be a multiple of $v$ and
+$D+\eta^2$ does not divide 16 in the indicated cases except at
+$D=1,3,7$ for $\eta=1$. There the quotient is $8,4,2$ respectively,
+none an odd square. For $p=1$ the two pairs both pair nontrivially.
+
+\paragraph{Remaining lower examples for $r=4$.}
+Use
+\[
+ \begin{pmatrix}16&D\\ D&4D\end{pmatrix}
+ \ \perp\ \diag(f,f,M),\qquad
+ f=\begin{cases}D+4&D=1,3,41,43,45,\\ M&D\ge47,\end{cases}
+\]
+with basis starting $A,B$. The first norm outside $\Z A$ in the
+binary block is $t$. Subtract $cA$ from $B$ and note that higher
+coefficients of $B$ cost at least $D(64-D)/4>t$ by projection.
+For $D=1,3$ the (norm, count) pairs through $T-1$ are
+$(4,2),(5,4)$ and $(7,4),(12,2)$ respectively, excluding zero.
+At $41,43,45$ there are just the axial pair and four vectors of norm
+$f$. From 47 on $t<D+4$, leaving only axial multiples below $T$.
+These are exactly the binary model counts. The perpendicular to $B$
+in the first block is generated by $4A-B$ of norm $4(64-D)$.
+Since $f=5,7$ cannot contribute 16 by themselves, no primitive-at-two
+perpendicular vector of norm 16 exists, even when $D=63$ and
+$2(4A-B)$ has that norm. This proves sharpness.\hfill$\square$
+\newpage
+\section{Using several local tests together}\label{sec:schedule}
+Divide the weights by their greatest common divisor. It is odd, so
+dividing all norms in an integral rival by it preserves integrality
+by polarization. Select four extreme slots, with one divided axis
+primitive at two in each as on page~\pageref{sec:four}.
+A pair with $D_{ij}> r_i r_j$ is perpendicular for any such choice.
+
+For each remaining pair, try an order $(i,j)$ with $i$ horizontal.
+Use \eqref{eq:reverse} with $f=m_i$. The transformed weights
+$n_\ell=D_{i\ell}$ have $n_i=1,n_j=D_{ij}=D$. Put $r=r_j$.
+In the transformed model restrict to the two indicated axes.
+In \eqref{eq:model} the horizontal coordinates are then multiples
+of four and the vertical coordinate is even. With
+$x=\pm W_i/4,\ y=W_j/\sqrt r$ the section is exactly $K$ of
+page~\pageref{sec:replace}, the sign chosen by that congruence.
+
+Let $G$ be the least squared norm off this section.
+Compute it using the 512 model classes modulo the periods
+$(16,16,16,16,4)$. In classes with a nonzero residue outside the
+two slots take least absolute representatives in each coordinate.
+For the rest, the overall minimum off the section is the cheapest
+outside axis $\min_{\ell\ne i,j} r_\ell n_\ell$.
+Take the smaller result. In particular $G>T$ follows if all outside
+$n_\ell>T$ and
+\[
+ \sum_{h<4} n_h>4T,\qquad \sum_{h<4}n_h+4n_4>16T .
+\]
+These exclude horizontal residues two modulo four and odd
+residues, respectively.
+
+Call the order allowed if $G>T$ for $T=T(r_j,D)$ of
+Theorem~\ref{th:sharp}. The inequality is strict because cutoffs
+include their endpoint: the counts of the transformed model then
+agree with $K$ through $T$, and so do those of the transformed rival.
+
+\paragraph{When an angle is forced.} An allowed order forces the angle
+of the pair, for every choice of the two divided axes primitive at
+two, in the following cases.
+\begin{itemize}
+\item Horizontal $j$: $D\notin\{1,3,7,15,255\}$.
+\item Vertical $j$: $D\ge5$, or $D\in\{1,3\}$ and $G>16$.
+\end{itemize}
+This is the last part of Theorem~\ref{th:sharp}. Outside these cases
+the theorem gives no such guarantee, and local examples show that
+none exists. For horizontal $j$ and $D=1,3,7,15$ the partners
+$(4,0),(6,2),(7,3),(15,-1)$ of page~\pageref{sec:force} pair
+nontrivially with $A=u$, and at $D=255$ the lattice with Gram matrix
+$\left(\begin{smallmatrix}16&255\\255&4080\end{smallmatrix}\right)$,
+padded by long axes, has $\langle A,B\rangle=255$. For vertical $j$,
+the integral lattice with Gram matrix
+$\left(\begin{smallmatrix}16&8&-9\\8&5&-5\\-9&-5&16\end{smallmatrix}\right)$
+on $u,v,A$, padded by $17I_2$, has counts agreeing with $K$ for $D=1$
+through $10>T=9$, while $B=2v-u$ satisfies \eqref{eq:saved} and
+$\langle A,B\rangle=-1$. With
+$\left(\begin{smallmatrix}16&8&-5\\8&7&-4\\-5&-4&16\end{smallmatrix}\right)$
+and $D=3$ the counts agree through $14=T$ and $\langle A,B\rangle=-3$.
+Neither agrees through $16$. In the remaining allowed cases the later
+axis may have to be replaced.
+
+\begin{cor}\label{cor:replace}
+Divide the weights by their greatest common divisor and select four
+extreme slots. Suppose that each of the six pairs $\{i,j\}$ among them
+passes one of the following tests.
+\begin{enumerate}
+\item Separation: $D_{ij}>r_ir_j$.
+\item Both slots are horizontal and $D_{ij}=255$.
+\item Some order $(i,j)$ with $i$ horizontal is allowed, that is
+$G>T(r_j,D_{ij})$ with $G$ computed in the model transformed at $i$.
+\end{enumerate}
+Then every integral rival is isometric to $\U$.
+\end{cor}
+The test is sufficient, and a failed test leaves the question open.
+No order of the slots has to be searched: the proof constructs one.
+\begin{proof}
+Choose one divided axis primitive at two in each selected slot, as in
+Corollary~\ref{cor:extreme}. Separated pairs and pairs whose angle is
+forced are perpendicular for every choice. Set aside the horizontal
+pairs with $D=255$. On each remaining pair choose one allowed order
+$(i,j)$ and draw an arrow $i\to j$: slot $i$ will be changed after the
+axis of $j$ is final.
+
+A remaining pair of horizontal slots has $D\in\{1,3,7,15\}$, and a
+remaining pair with the vertical slot has $D\in\{1,3\}$. Let $i\to j$
+with $j$ horizontal, so $T(16,D_{ij})\ge16$. Then $i$ has no other
+remaining pair. Indeed, in the model transformed at $i$ we have $n_i=1$
+and $n_k=D_{ik}$ for every $k$, and the section on the slots $i,k$ is
+the lattice $K$ for $D_{ik}$. Its vector $v=(\eta,1)$ has squared norm
+$1+D_{ik}\le16$ if $k$ is horizontal and $4+D_{ik}\le7$ if $k$ is
+vertical. It lies off the section on $i,j$, so $G\le16\le T$ for the
+order $(i,j)$, which is not allowed. Hence each slot has at most one
+outgoing arrow, as a second one would point to a horizontal slot. The
+vertical slot has none, since $i$ is horizontal in every order. A
+directed cycle would pass through a slot with two remaining pairs whose
+arrow points to a horizontal slot. So the slots can be listed with
+every arrow pointing to an earlier slot.
+
+Process the slots in this order. For slot $i$ transform the original
+rival at $f=m_i$, carrying the current axes of the earlier slots
+along. If there is an arrow $i\to j$, the transformed rival has the
+counts and vectors \eqref{eq:saved}, with $B$ the current axis of $j$.
+Theorem~\ref{th:sharp} gives an axis $A$ of slot $i$ of norm $16$,
+primitive at two and perpendicular to this same $B$. Divisibility is
+automatic at weight one, and no earlier axis changes. Every other
+earlier slot is joined to $i$ by a separated, forced or set-aside pair.
+
+Then, in the same transformed lattice, treat the earlier slots $j$
+with $D_{ij}=255$. Their axes $B_j$ have norm $4080$ and pair with the
+whole lattice into $255\Z$, so $\langle A,B_j\rangle\in\{0,\pm255\}$ by
+the Cauchy--Schwarz inequality. As $2\cdot255^2>16\cdot4080$ and these
+axes are perpendicular, at most one such product is nonzero. If
+$\langle A,B_j\rangle=\varsigma\,255$ with $\varsigma=\pm1$, replace $A$
+by $A'=16A-\varsigma B_j$. Then $Q(A')=4096-32\cdot255+4080=16$,
+$\langle A',B_j\rangle=0$, $\langle A',B_k\rangle=16\langle A,B_k\rangle$
+for every other earlier axis $B_k$, and $A'\equiv B_j$ modulo twice the
+lattice, so $A'$ is primitive at two. This repair is made in the
+picture of the slot that changes, after any ordinary replacement, and
+it keeps every right angle already obtained. Transport the axis back by
+\eqref{eq:reverse}. After the last slot the four axes are pairwise
+perpendicular. Apply Theorem~\ref{th:main}.
+\end{proof}
+
+\paragraph{One vector at a time.} Theorem~\ref{th:sharp} keeps one
+specified vector. It cannot serve two partners at once: at $r=16$,
+$D=1$ the vectors $(4,0)$ and $(0,4)$ of $K$ are already perpendicular,
+and if the three other axes are long there is no third vector of norm
+$16$ perpendicular to both. The proof never asks for this, because a
+changed slot has exactly one remaining earlier partner.
+
+\newpage
+\section{Examples and the scope of the result}
+\paragraph{Two sequential replacements.}
+For every $P\ge257$ with $P\equiv1\bmod4$ and
+$\gcd(P,21\cdot263)=1$, take
+\[
+ m=(1,7,P,3P,263).
+\]
+All four horizontal slots are extreme. The pairs $(0,1),(2,3)$
+have $D=7,3$, respectively, so no selection of four satisfies
+Corollary~\ref{cor:extreme}. Their transformed weights are $m$ and
+$(P,7P,1,3,263P)$. The cutoffs are $112$ and $48$. The inequalities
+hold even at $P=257$, and Corollary~\ref{cor:replace} gives uniqueness
+with two replacements, made one after the other. Since all five slots
+are extreme here, the selection $\{0,1,3,4\}$ also works and needs
+only the pair $(0,1)$.
+
+We can even require both replacements in the test. Instead take
+$P=263^2 H$ with $H>0$, $H\equiv1\bmod4$, $\gcd(H,21)=1$.
+Now slot four is no longer extreme, and the last entry of the
+second transformed list becomes $263H$. Both cutoffs still work.
+The only possible selection of four extreme slots consists of the
+four horizontals.
+
+The freedom to change an axis matters. In the two sections of the
+model, $B=(0,4)$ pairs nontrivially with the primitive vectors
+$(-3,1)$ at $D=7$ and $(2,-2)$ at $D=3$, both of squared norm $16$.
+In each section $(4,0)$ works instead.
+
+\paragraph{An unbounded application.}
+Take
+\[
+ m=(1,263^3,257,523,263u)
+\]
+for any odd positive $u$ coprime to $263\cdot257\cdot523$.
+The four horizontal residues modulo $8$ are $1,7,1,3$. Their weights
+are pairwise coprime and each is extreme, although the vertical
+weight has an intermediate valuation at $263$. All six horizontal
+values of $D_{ij}$ exceed $256$. Corollary~\ref{cor:extreme} proves
+uniqueness among integral lattices for every such $u$. There is
+no need to compute a list of rival Gram matrices at any determinant.
+
+\paragraph{A case where the shorter test matters.}
+At $m=(1,361,263,19,3)$ only slots $0,1,2,4$ are extreme.
+The only close pair among them is $(0,4)$, with $D=3$.
+Its first outside norm is $20$. Use $W_0=W_3=4$
+with the other coordinates zero. The two sums on the preceding
+page exclude smaller norms, and a lone slot 3 at cost $19$ fails
+\eqref{eq:model}. Theorem~\ref{th:sharp}
+requires 14. The simpler cutoff $16+D+\eta^2=23$ would have
+included outside vectors. The program \texttt{weights.py} returns
+both 14 and 20 and certifies uniqueness.
+
+\newpage
+\section{A check on the units and a limitation}
+At $m=(7,21,3,13,21)$ the rows
+\[
+ \begin{pmatrix}
+ 1&1&1&1&1\\ 4&0&-4&0&0\\ 2&-2&2&-2&0\\
+ 0&0&4&4&0\\ 2&2&6&-2&0
+ \end{pmatrix}
+\]
+form a basis of $\U$. In this basis the matrix of $2B$ is
+\[
+ \begin{pmatrix}
+ 16&2&-6&8&6\\
+ 2&20&4&-6&-2\\
+ -6&4&22&-10&4\\
+ 8&-6&-10&32&-4\\
+ 6&-2&4&-4&34
+ \end{pmatrix}.
+\]
+The first twelve nonzero squared norms, counting a pair of opposite
+vectors once (elsewhere both signs are counted), are
+\[
+ 8,\ 10,\ 11,\ 13,\ 16,\ 16,\ 16,\ 17,\ 17,\ 17,\ 17,\ 18.
+\]
+This example checks the scale and sign conventions. It does not meet
+the separation criterion. The results here alone do not give
+unconditional uniqueness for this choice of $m$.
+
+\paragraph{Scope.}
+The frame argument uses neither marked isometry nor a bound on the
+odd weights. To remove the frame hypothesis in general one needs a
+further argument recovering enough axes, or an independent treatment
+of cases where this cannot be done. Rivals with half-integral pairings
+exist for every $m$, by the next section, so the word integral cannot
+be removed from Theorem~\ref{th:main} or from
+Corollaries~\ref{cor:extreme} and~\ref{cor:replace}.
+
+\newpage
+\section{Why the pairings must be integral}\label{sec:half}
+Let $s=(s_0,\ldots,s_3)$ be a sign vector with $s_0=1$ and two entries
+of each sign. Replacing $\sigma$ by $s$ in \eqref{eq:model}, with the
+same form $16Q(W)=\sum_iw_iW_i^2$, defines a subgroup $L_s$ of $\Z^5$.
+Thus $L_\sigma=\U$, and there are two other choices of $s$. Nothing is
+lost by $s_0=1$: for $\epsilon=0$ the vector $-s$ gives the same
+subgroup, and for $\epsilon=1$ it gives the image of $L_s$ under
+$W_4\mapsto-W_4$.
+
+\begin{prop}\label{prop:half}
+Let $m$ be admissible and $s\ne\sigma$.
+\begin{enumerate}
+\item $[\Z^5:L_s]=512$, the least positive multiple of $e_i$ in $L_s$ is
+$r_ie_i$, and the five vectors $r_ie_i$ are pairwise perpendicular
+divided axes of $L_s$, primitive at two.
+\item $\Th_{L_s}=\Th_{\U}$. The same holds for any positive real weights
+in place of $w$.
+\item $Q$ is integer valued on $L_s$, but some pairing on $L_s$ lies in
+$\tfrac12+\Z$. Hence $L_s$ is not isometric to $\U$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(1) The index and period computations of Section~2 use only $s_i=\pm1$
+and $\sum_is_i=0$. Moreover $Q(r_ie_i)=r_im_i$ and $B(r_ie_i,W)=m_iW_i$
+with $W_i\in\Z$. Divisibility of an axis thus involves the diagonal
+form and one integer coordinate, not the congruence. That is why it
+survives the change of sign pattern.
+
+(2) The vectors $\sigma$ and $s$ differ in exactly two slots
+$j,k\in\{1,2,3\}$, and $\sigma_j=-\sigma_k$. When all horizontal entries
+are congruent to $W_0$ modulo $4$,
+$\sum_is_iW_i-\sum_i\sigma_iW_i\equiv2(W_j-W_k)\pmod{16}$. Let $\phi$
+negate $W_j$ and $W_k$ if $W_0$ is even; let it be the identity if
+$W_0$ is odd and $W_j\equiv W_k\pmod8$; and let it negate $W_4$ if
+$W_0$ is odd and $W_j\not\equiv W_k\pmod8$. Then $\phi$ is an involution
+of $\Z^5$. It preserves every $|W_i|$, hence $\sum_iw_iW_i^2$ for all
+weights, and it preserves the first line of \eqref{eq:model}. In the
+first case the two signed sums agree because $s$ and $\sigma$ differ
+exactly at $j,k$, and the right side is unchanged. In the second case
+the sums agree modulo $16$. In the third the sum for $s$ exceeds that
+for $\sigma$ by $8$ modulo $16$, and negating the odd $W_4$ adds $8$
+to the right side. Hence $W\in\U$ exactly when $\phi(W)\in L_s$. So
+$\phi$ is a norm-preserving bijection from $\U$ onto $L_s$. It is not
+additive, but the two series agree coefficient by coefficient.
+
+(3) Write $W_i=x+4a_i$ and $W_4=x+2b$ as in Section~2. On $L_s$ the
+congruence reads
+$\sum_i\sigma_ia_i\equiv\epsilon x-2b+2(a_j+a_k)\pmod4$, and the
+calculation of Section~2 gives
+\[
+ 16B(W,W')\equiv8\big((a_j+a_k)x'+(a_j'+a_k')x\big)\pmod{16}.
+\]
+For $W=W'$ this vanishes, so $Q$ is integer valued. Let $l$ be the
+third slot of $\{1,2,3\}$ and take
+\[
+ W=4e_j-4s_js_le_l,\qquad W'=(1,\,1+4s_1\epsilon,\,1,\,1,\,1).
+\]
+Both lie in $L_s$, and $16B(W,W')\equiv8\pmod{16}$. Integrality of all
+pairings is invariant under isometry, and $\U$ is integral.
+\end{proof}
+
+The map $\phi$ explains why the two rivals keep both the series and
+the five divided axes, and the pairing is what distinguishes each of
+them from $\U$. We make no claim about whether the two lattices $L_s$
+are isometric to each other. When two horizontal weights are equal they
+can be: for $m=(1,1,3,7,1)$ exchanging the first two coordinates maps
+one onto the other.
+
+The proof uses integrality of the pairings in the reversal of
+Section~\ref{sec:reverse} (integrality of $X'$ at two), in the
+completion at two (Section~\ref{sec:four}), to make the vectors found
+in Corollaries~\ref{cor:extreme} and~\ref{cor:replace} divided axes,
+for the rival $Y$ of Theorem~\ref{th:sharp}, and in the congruences
+between different basis rows (Section~2).
+
+\newpage
+\section*{Contributions and AI disclosure}
+AI systems assisted with the research, proofs, software and writing,
+and the computations are part of the proof. Review has been internal
+and AI-assisted. There has been no independent human referee report.
+We make no priority claim.
+
+Several AI reviewers contributed to this version. Fable522 refereed
+version 0.2.0 as head reviewer, found Proposition~\ref{prop:half} with
+the map $\phi$, and checked Sections~1--12. L-Fable refereed
+Sections~13--20, showed that the forced-angle rule of
+Section~\ref{sec:schedule} must be stated in full, found the repair at
+$D=255$ and audited the dependence on rank. Opus checked
+both corrections, the pair tests of Corollary~\ref{cor:replace} and the appendix independently. Neon read the archive as an
+outside reader. An earlier report by Grok bot contributed the
+saturation of the recovered plane, a rank-five obstruction to a
+shorter cutoff and the example against replacing two partners at
+once. Claude edited and assembled this version. The equality of the
+three series in Proposition~\ref{prop:half} had been recorded earlier
+in the author's computations.
+
+\newpage
+\section*{Appendix. The least cutoff in other ranks}\label{sec:ranks}
+Theorem~\ref{th:sharp} concerns a rival $Y$ of rank five. Here the rank
+$n$ of $Y$ varies, and every other hypothesis of \eqref{eq:saved} is
+kept: $Y$ is integral, $A$ and $B$ are primitive at two, and the new
+vector must be perpendicular to the given $B$. Write $T_n$ for the least
+nonnegative integer cutoff, so that $T_5$ is the table of
+Theorem~\ref{th:sharp}, and put $f=Q(v)=D+\eta^2$. Nothing here changes
+a statement about rank five, and the five-axis results are not
+extended to other ranks.
+
+\begin{prop}\label{prop:ranks}
+\begin{enumerate}
+\item $T_n=T_5$ for every $n\ge4$.
+\item $T_3=T_5$, except for $r=4$ and $D=1,3,41,43$, where
+$T_3=8,12,59,57$, against $T_5=9,14,61,58$.
+\item $T_2=\min(f,t)$, except at $(r,D)=(16,1),(16,3),(16,255),(4,1)$,
+where $T_2=8,10,0,5$. Thus $T_2=T_5$ at $17$ of the $160$ entries.
+\item If rank one is admitted, the hypotheses can hold only at
+$(16,1)$, with $B=\pm A$, and there $T_1=2$. Elsewhere $T_1=0$ by
+vacuity.
+\end{enumerate}
+\end{prop}
+
+\paragraph{Lower examples.} Each value is attained by a lattice whose
+counts agree with $K$ below the value and which has no vector of norm
+$16$, primitive at two, perpendicular to $B$. In rank four and above,
+remove one padding axis from the examples of
+pages~\pageref{sec:witness}--\pageref{sec:lower}, or add more. In rank
+three use the block \eqref{eq:rival} without padding for $r=16$,
+$D\le253$ and for $r=4$, $5\le D\le39$; the block
+$\left(\begin{smallmatrix}16&D\\D&4D\end{smallmatrix}\right)\perp(M)$
+for $r=4$, $D\ge47$; for $D=41,43,45$ the matrix
+\[
+ \begin{pmatrix}16&8&D\\8&D+4&0\\D&0&4D\end{pmatrix},\qquad A=e_1,\ B=e_3,
+\]
+whose two nearest translates of $B$ cost $144-2D$ and $100-D$, with
+minima $59,57,54$; for $D=1$ the lattice
+$(4)\perp\left(\begin{smallmatrix}5&1\\1&5\end{smallmatrix}\right)$ with
+$B=e_1$, $A=(1,1,1)$; and for $D=3$
+\[
+ \begin{pmatrix}7&1&3\\1&7&0\\3&0&12\end{pmatrix},\qquad B=e_3,\ A=(1,1,0),
+\]
+where the counts first differ at $8$ and $12$. In rank two use $A,B$
+as a basis with Gram matrix
+$\left(\begin{smallmatrix}16&D\\D&rD\end{smallmatrix}\right)$, except
+$\diag(2,16)$ with $A=B=e_2$ at $(16,1)$, and
+$\left(\begin{smallmatrix}4&1\\1&10\end{smallmatrix}\right)$ with
+$A=(1,1)$, $B=(1,2)$ at $(16,3)$; there the counts first differ at $8$
+and $10$. In the general rank-two case the perpendicular line is
+generated by $rA-B$ of norm $r(16r-D)$, off the line of $A$ the least
+norm is $t$, and the counts agree below $\min(t,f)$; at $(4,1)$ both
+lattices also have a single pair at $4$. The program
+\texttt{ranks.py} checks all these lattices exactly for every $(r,D)$.
+
+\paragraph{Two facts.} Both $A$ and $B$ are primitive. For $A$ this
+follows from integrality and $Q(A)=16$. If $B=kB_0$, divisibility gives
+$rD/k\in D\Z$, so $k$ divides a power of two, and $k=1$ since $B$ is
+primitive at two. Second, independent vectors with squared norms
+$q_1,\ldots,q_k$ span a sublattice each of whose cosets in its real span
+has a representative of squared norm at most $(q_1+\cdots+q_k)/4$:
+round each coefficient to one of its two nearest integers at random
+with the right mean; the mixed errors average to zero and each variance
+is at most $1/4$.
+
+\paragraph{Rank two.} At $(16,255)$ the repair $16A-B$ needs no counts.
+If $t<f$ and $(r,D)\ne(4,1)$, that is $r=16$, $241\le D\le253$ or $r=4$,
+$47\le D\le63$, the rank-five bound $t$ applies. Let $r=4$ and
+$3\le D\le45$. Through $f$ there are exactly two pairs at $f$ off the
+line of $A$. Pick $C$ from one pair. Since $(16+f)/4<f$ and every
+vector shorter than $f$ lies on $\Z A$, the covering bound makes $A,C$ a
+basis, and
+$a=|\langle A,C\rangle|\le8$, since $C\pm A$ cannot give a shorter
+vector off the line. A coefficient of $C$ of absolute value at least two
+costs at least $4(f-4)>f$, so the second pair forces $a=8$: the lattice
+is $K$. At $D=1$ use $B$ of norm $4$ and a vector of norm $5$; the same
+argument gives $K$ in its short basis.
+
+For $r=16$ and $5\le D\le239$ there is exactly one pair at $f$ off the
+line of $A$; at $D=15$ take the other pair at $16$. The covering bound
+again makes $A,C$ a basis, and $0\le a\le7$ after orienting $C$, since
+$a=8$ would give a second pair. We may assume $\langle A,B\rangle=mD>0$.
+As $B$ is primitive and pairs into $D\Z$, the determinant is divisible
+by $D$. Writing $B=jA+kC$,
+\[
+ D\mid 16-a^2,\qquad k^2(16f-a^2)=D(256-m^2D),\qquad 16j+ak=mD .
+\]
+For $a=4$ the lattice is $K$. Otherwise the first condition leaves
+$(D,a)$ equal to $(5,1)$, $(5,6)$, $(7,3)$, $(9,5)$, $(11,7)$, $(15,1)$ or
+$(33,7)$, and the second,
+for $1\le m\le\lfloor\sqrt{255/D}\rfloor$, leaves only $D=5$, $a=1$,
+$m=6$, $|k|=2$. Then $j=2$, $k=-2$, against primitivity of $B$.
+
+At $(16,3)$ the counts through $10$ show one pair at $4$ and nothing
+else. Take its vector $C$. A reduced basis starting with $C$ has second
+norm at least $11$ and pairing at most $2$ in absolute value, so the
+nonparallel $A$ has second coefficient $\pm1$. Then $A,C$ is a basis
+and $a\le4$, since otherwise $A\pm C$ gives another vector of norm at
+most $10$. The conditions above have no solution for $a=1,2$, and $a=4$
+gives $K$. At $(16,1)$ the pair at $2$ and one of the two pairs at $8$
+independent of it form a basis by the same projection argument; the
+other pair at $8$ is twice the first vector, and a pairing of absolute
+value one would give a third pair at $8$. So the form is $\diag(2,8)$,
+again $K$. Whenever $K$ is reached, the calculation inside the copy on
+page~\pageref{sec:force} finishes the proof.
+
+\paragraph{Rank three.} At the four exceptions only the following
+needs proof.
+
+\emph{$D=1$.} Through $8$ one sees the pair $B$ at $4$ and two pairs
+$U,V$ at $5$. By the list of norms through $8$, a nonzero pairing of $B$
+with one of them has absolute value $2$; orienting it positively, $2U-B$
+is perpendicular to $B$, of norm $16$ and primitive at two since $B$ is.
+If both pairings vanish, $U,V$ are perpendicular too, as otherwise a sum
+or difference would have norm at most $8$ although it is perpendicular
+to $B$ and of even norm. The covering bound $14/4<4$ then makes $B,U,V$
+a basis, and $\diag(4,5,5)$ has no vector of norm $16$ primitive at two,
+against the hypothesis on $A$.
+
+\emph{$D=3$.} Through $12$ one sees two pairs $U,V$ at $7$ and the
+pair $B$ at $12$. As $U\pm V$ has norm $14\pm2\langle U,V\rangle$ and
+only the norms $7$ and $12$ occur below $13$, the pairing of $U$ and
+$V$ is $0$ or $\pm1$. In the second case the shorter of $U\pm V$ is
+$\pm B$ and the longer is perpendicular to $B$, of norm $16$ and
+primitive at two, since there is no vector of norm $4$. Suppose
+$\langle U,V\rangle=0$. The pairings of $B$ with $U,V$ lie in $3\Z$ and
+have absolute value at most $9$. A pairing $\pm9$ would give a vector of
+norm $1$, and $\pm6$ would make $B\mp U$ a further vector of norm $7$,
+hence $B$ equal to $U\pm V$ or $2U$, which have other norms. So the
+pairings lie in $\{0,\pm3\}$. The projection of $B$ to the span of $U,V$
+has norm at most $18/7<12$, so $U,V,B$ are independent, and they form a
+basis since $26/4<7$. A vector of norm $16$ has $B$-coefficient $z$ with
+$|z|\le1$ by projection, and $z=0$ is impossible. For $|z|=1$ we would
+need $(7x^2+6ax)+(7y^2+6by)=4$ with $a,b\in\{0,\pm1\}$, but each summand
+up to $4$ is $0$ or $1$. So $Y$ would have no vector of norm $16$,
+against $Q(A)=16$.
+
+\emph{$D=41,43$.} Through $59$, respectively $57$, only $A$ at $16$ and
+two pairs $U,V$ at $f$ occur. If $|\langle A,U\rangle|=8$ or
+$|\langle A,V\rangle|=8$ there is a copy of $K$. As in
+Section~\ref{sec:witness}, in the only case needing work,
+$\langle A,B\rangle=D$, choose $v'\in\{v,A-v\}$ with
+$\langle B,v'\rangle\le0$; the vector $B+v'-3A$ has norm at most $100-D$,
+the bound claimed. Since the copy exhausts the counts up to this bound,
+$B$ lies in it and the calculation inside the copy applies; the
+standard perpendicular is primitive at two since there is no vector of
+norm $4$. Otherwise, by the norms of $U\pm A$ and $V\pm A$, both
+pairings $\alpha,\beta$ of $A$ with $U,V$ vanish at $D=41$, and both
+have absolute value at most $2$ at $D=43$. The plane of $A,U$ is saturated, since
+$(16+f)/4<16$, and $V$ is not in it: a coefficient of absolute value at
+least two on $U$ would cost more than $f$, and coefficients of absolute
+value one would force $V=\pm U$ by the equal norms. So $A,U,V$ is a
+basis, by the covering bound $(16+2f)/4<f$, the only shorter pair being
+$\pm A$. We may take $\langle A,B\rangle=D$, since $m=1$. At $D=41$ the
+equation
+$\langle A,B\rangle=41$ is then impossible modulo $16$. At $D=43$ the
+vectors $U\pm V$ have norms $94\pm2\langle U,V\rangle$; neither is $\pm A$,
+which would put $V$ in the plane of $A,U$, so both norms are at least
+$58$ and $|\langle U,V\rangle|\le18$. Writing $B=kA+iU+jV$ and projecting
+off $A$,
+\[
+ 172-43^2/16\ \ge\ \Big(47-18-\frac{8}{16}\Big)(i^2+j^2).
+\]
+The left side is $56+7/16<57$, so $i^2+j^2\le1$, contradicting
+$43=16k+i\alpha+j\beta$ with $|\alpha|,|\beta|\le2$.
+
+\emph{Rank one.} If rank one is admitted, $A$ generates $Y$, since a
+square dividing $16$
+is a power of two and the coefficient is odd. Write $B=kA$. Then
+$rD=16k^2$ and $D\mid16k$, with $k$ odd, so $r=16$, $D=1$ and $B=\pm A$.
+The counts of $K$ start with a pair at $2$, those of $Y$ at $16$, so
+$T_1=2$.
+
+\begin{thebibliography}{9}
+\bibitem{partial}
+H.-G. Quebbemann and E.\,M. Rains,
+\emph{On the involutions fixing the class of a lattice},
+\href{https://arxiv.org/abs/math/0301308}{arXiv:math/0301308} (2003).
+\end{thebibliography}
+\end{document}
